@@ -13,6 +13,9 @@
 [gpg "ssh"]
 	allowedSignersFile = ~/.ssh/allowed_signers
 
+[includeIf "hasconfig:remote.*.url:ssh://git@*.yousign.*:*/**"]
+	path = ~/.gitconfig_work
+
 [core]
 	editor = zed --wait
 	autocrlf = input
@@ -105,3 +108,5 @@
 	undo = reset --soft HEAD^
 	unshallow = ! git remote set-branches origin '*' && git pull --unshallow
 	unstage = reset HEAD --
+[url "ssh://git@gitlab.yousign.fr:10022/"]
+	insteadOf = git@gitlab.yousign.fr:
