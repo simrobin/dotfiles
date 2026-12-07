@@ -49,9 +49,31 @@ Without that file, a bare session is created.
 
 ## SSH
 
+The personal key authenticates to GitHub and gitlab.com, and signs commits (`symlinks/.gitconfig` points `user.signingkey` at it).
+
 ```bash
-ssh-keygen -t ed25519 -a 100 -C "$(whoami)@$(hostname)" -f ~/.ssh/id_ed25519
+ssh-keygen -t ed25519 -a 100 -C "simon@simrobin.fr" -f ~/.ssh/id_ed25519_perso
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519_perso
+echo "simon@simrobin.fr namespaces=\"git\" $(cat ~/.ssh/id_ed25519_perso.pub)" >>~/.ssh/allowed_signers
 ```
+
+Pin it to the personal forges in `~/.ssh/config`, so the agent does not offer another key first:
+
+```
+Host github.com gitlab.com
+  IdentityFile ~/.ssh/id_ed25519_perso
+  IdentitiesOnly yes
+```
+
+Then declare it on each forge, both as an authentication key and as a signing key.
+
+macOS ships `/etc/ssh/crypto.conf` with `KexAlgorithms ^ecdh-sha2-nistp256`, which puts classical P-256 ahead of the post-quantum key exchanges. The user config is read first and its value wins, so restore them under `Host *` in `~/.ssh/config`:
+
+```
+KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
+```
+
+`ssh -v -T git@github.com 2>&1 | grep 'kex: algorithm'` should then print `mlkem768x25519-sha256`.
 
 ## Brew
 

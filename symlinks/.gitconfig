@@ -5,7 +5,13 @@
 	email = simon@simrobin.fr
 	name = Simon Robin
 	login = simrobin
-	signingkey = A5BF1F40BEDB1EEC
+	signingkey = ~/.ssh/id_ed25519_perso.pub
+
+[gpg]
+	format = ssh
+
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
 
 [core]
 	editor = zed --wait
