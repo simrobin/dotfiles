@@ -57,23 +57,14 @@ ssh-add --apple-use-keychain ~/.ssh/id_ed25519_perso
 echo "simon@simrobin.fr namespaces=\"git\" $(cat ~/.ssh/id_ed25519_perso.pub)" >>~/.ssh/allowed_signers
 ```
 
-Pin it to the personal forges in `~/.ssh/config`, so the agent does not offer another key first:
-
-```
-Host github.com gitlab.com
-  IdentityFile ~/.ssh/id_ed25519_perso
-  IdentitiesOnly yes
-```
-
 Then declare it on each forge, both as an authentication key and as a signing key.
 
-macOS ships `/etc/ssh/crypto.conf` with `KexAlgorithms ^ecdh-sha2-nistp256`, which puts classical P-256 ahead of the post-quantum key exchanges. The user config is read first and its value wins, so restore them under `Host *` in `~/.ssh/config`:
+`install/ssh` writes the shared settings to `~/.ssh/config.d/dotfiles` and includes it from the top of `~/.ssh/config`, which stays hand-written for machine-specific hosts. Since OpenSSH keeps the first value it reads, the shared settings win over the local file. They pin the personal key to GitHub and gitlab.com, and put the post-quantum key exchanges back ahead of the classical P-256 that macOS favors in `/etc/ssh/crypto.conf`.
 
+```bash
+./init -l ssh install
+ssh -v -T git@github.com 2>&1 | grep 'kex: algorithm'    # mlkem768x25519-sha256
 ```
-KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
-```
-
-`ssh -v -T git@github.com 2>&1 | grep 'kex: algorithm'` should then print `mlkem768x25519-sha256`.
 
 ## Brew
 
