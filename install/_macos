@@ -174,7 +174,8 @@ install() {
     sudo pmset -b displaysleep 5
     sudo pmset -b sleep 10
     sudo pmset -c displaysleep 10
-    sudo pmset -c sleep 15
+    # 0 keeps the Mac awake on AC while the display is off, so network connections stay up
+    sudo pmset -c sleep 0
 
     # --- Spotlight (disable) ---
     sudo mdutil -a -i off
