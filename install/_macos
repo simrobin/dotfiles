@@ -194,7 +194,7 @@ install() {
     sudo networksetup -setcomputername macbook
 
     # --- Firewall ---
-    if sudo /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate 2>/dev/null | grep -q "enabled\|disabled"; then
+    if [[ $(sudo /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate 2>/dev/null) =~ enabled|disabled ]]; then
       sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setallowsigned off
       sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setallowsignedapp off
       sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on

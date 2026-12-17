@@ -32,7 +32,7 @@ claude_platform() {
     fi
   fi
 
-  if [[ ${OS} == "linux" ]] && { [[ -f /lib/libc.musl-x86_64.so.1 ]] || [[ -f /lib/libc.musl-aarch64.so.1 ]] || ldd /bin/ls 2>&1 | grep -q musl; }; then
+  if [[ ${OS} == "linux" ]] && { [[ -f /lib/libc.musl-x86_64.so.1 ]] || [[ -f /lib/libc.musl-aarch64.so.1 ]] || [[ $(ldd /bin/ls 2>&1) == *musl* ]]; }; then
     printf "linux-%s-musl" "${ARCH}"
   else
     printf "%s-%s" "${OS}" "${ARCH}"
