@@ -106,7 +106,7 @@ set wildmenu
 set lazyredraw
 
 " Search using ctrl-p and fzf
-set rtp+=~/opt/fzf
+set rtp+=$BREW_PREFIX/opt/fzf
 noremap <C-p> :FZF<return>
 
 " Redirecting output to shell to null
