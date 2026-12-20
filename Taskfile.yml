@@ -1,9 +1,8 @@
 version: '3'
 
 vars:
-  # sources/git-prompt is a vendored upstream file
   SHELL_FILES:
-    sh: git ls-files init 'install/*' 'sources/*' 'symlinks/.bashrc' 'symlinks/.tmux-stats.sh' | grep -vE 'sources/(\.gitignore|git-prompt)'
+    sh: git ls-files init 'install/*' 'sources/*' 'symlinks/.bashrc' 'symlinks/.tmux-stats.sh' | grep -vF 'sources/.gitignore'
 
 tasks:
   default:

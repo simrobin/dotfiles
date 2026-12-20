@@ -27,7 +27,6 @@ clean() {
   # Generated completions live in sources/completions/ only: a bare
   # sources/*-completion glob also matched tracked, hand-written files.
   rm -rf "${SCRIPT_DIR}/../sources/completions/"*-completion
-  rm -rf "${SCRIPT_DIR}/../sources/git-prompt"
 }
 
 install() {
