@@ -24,6 +24,17 @@ popd
 brew bundle cleanup --file Brewfile
 ```
 
+## Toolchains
+
+Runtimes come from mise. `install/mise` links `~/.config/mise` to `config/mise/`, the global config used wherever a project pins nothing: node, python and intelephense (the language server of the Claude Code php-lsp plugin). Versions are exact and locked with their checksums in `config/mise/mise.lock`, and a fuzzy version only resolves to a release at least 7 days old (`minimum_release_age`, which applies to every project).
+
+```bash
+mise upgrade --bump --global    # move the global tools to their newest eligible release
+mise lock --global              # refresh config/mise/mise.lock, then commit both files
+```
+
+pnpm and yarn come from `corepack` (Brewfile) in the projects that do not pin them with mise.
+
 ## tmux session
 
 The first `alacritty` shell attaches to the running `tmux` session, or creates

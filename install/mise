@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+set -o nounset -o pipefail -o errexit
+
+script_dir() {
+  local FILE_SOURCE="${BASH_SOURCE[0]}"
+
+  if [[ -L ${FILE_SOURCE} ]]; then
+    dirname "$(readlink "${FILE_SOURCE}")"
+  else
+    (
+      cd "$(dirname "${FILE_SOURCE}")" && pwd
+    )
+  fi
+}
+
+clean() {
+  # Only the versions no tracked config uses any more: projects reinstall theirs
+  # on demand, install() puts the global ones back.
+  if command -v mise >/dev/null 2>&1; then
+    mise prune --yes
+  fi
+}
+
+install() {
+  if ! command -v mise >/dev/null 2>&1; then
+    var_warning "mise not found (see Brewfile), skipping the global toolchain"
+    return
+  fi
+
+  local MISE_DOTFILES_DIR MISE_CONFIG_DIR="${HOME}/.config/mise"
+  MISE_DOTFILES_DIR="$(cd "$(script_dir)/../config/mise" && pwd)"
+
+  # The whole directory is linked, so that the lockfile and its sidecars, which
+  # mise writes next to the config, are versioned too.
+  if [[ -e ${MISE_CONFIG_DIR} ]] && [[ ! -L ${MISE_CONFIG_DIR} ]]; then
+    var_warning "${MISE_CONFIG_DIR} is a real directory, not replacing it with a link to ${MISE_DOTFILES_DIR}"
+  else
+    mkdir -p "${HOME}/.config"
+    ln -sfn "${MISE_DOTFILES_DIR}" "${MISE_CONFIG_DIR}"
+  fi
+
+  # From ${HOME}, so that only the global config applies
+  (cd "${HOME}" && mise install)
+}

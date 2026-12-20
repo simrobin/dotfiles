@@ -31,6 +31,7 @@ The repo is organized as follows:
 - **`sources/`** — Interactive scripts sourced by `.bashrc` after the guard, ordered by numeric prefix (`_01_var` first) then alphabetically. These provide functions, aliases, completions, prompt hooks and the PS1 prompt.
 - **`install/`** — Modular install scripts, each defining `install()`, `clean()`, and/or `credentials()` functions. Prefixed scripts (`_clean`, `_hosts`, `_macos`, `_packages`) handle cross-cutting concerns.
 - **`Brewfile`**: every Homebrew package, installed by `install/_packages` with `brew bundle` on macOS and Linux.
+- **`config/mise/`**: the global mise config and its lockfile. `install/mise` links `~/.config/mise` to it.
 
 
 ## Setup & Commands
@@ -46,11 +47,11 @@ The repo is organized as follows:
 ./init credentials
 
 # Limit to a single install script
-./init -l node install
+./init -l mise install
 ./init -l docker install
 
 # Skip a tool via env var (uppercase filename)
-DOTFILES_NO_NODE="true" ./init
+DOTFILES_NO_ALACRITTY="true" ./init
 ```
 
 ```bash
@@ -66,7 +67,7 @@ task lint
 - **`.bashrc` tiers**: environment (`sources/env/`, `~/.local_envrc`, PATH dedup, `mise activate bash --shims`), then the `PS1` guard, then interactive (`sources/`, `~/.localrc`, `mise activate bash`). A new `export` or PATH entry goes to `sources/env/`; anything that prints, prompts or completes goes to `sources/`.
 - **Symlink strategy**: files in `symlinks/` are symlinked to `$HOME` as-is. Old symlinks are removed before re-creating.
 - **Shell style**: `set -o nounset -o pipefail -o errexit` in scripts. Helper functions from `sources/_01_var` (`var_read`, `var_color`, `var_log`, `var_info`, `var_warning`, `var_success`, `var_error`) are available in install scripts.
-- **Packages**: a new CLI or app goes to the `Brewfile`. An install script only keeps what brew cannot do: config files, completions, links.
+- **Packages and toolchains**: a new CLI or app goes to the `Brewfile`, a new runtime to `config/mise/config.toml` (exact pin, then `mise lock --global`). Its settings (`pin`, `lockfile`, `minimum_release_age = "7d"`) apply to every project. An install script only keeps what brew cannot do: config files, completions, links.
 
 ## Clean vs purge
 

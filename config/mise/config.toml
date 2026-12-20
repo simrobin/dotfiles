@@ -1,0 +1,18 @@
+# Global toolchain: used wherever no project config pins its own version.
+# install/mise links ~/.config/mise to this directory, so `mise use --global`
+# and `mise up --bump` edit this file, and `mise lock --global` refreshes
+# mise.lock (and its .mise/locks sidecars) next to it.
+
+[tools]
+node = "24.24.0"
+python = "3.14.11"
+# Language server of the Claude Code php-lsp plugin (no Homebrew formula)
+"npm:intelephense" = "1.18.5"
+
+# Global settings apply to every project too
+[settings]
+lockfile = true
+pin = true
+# Fuzzy versions (latest, 24) only resolve to releases at least 7 days old.
+# An exact pin still installs.
+minimum_release_age = "7d"

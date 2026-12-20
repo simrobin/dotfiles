@@ -79,7 +79,7 @@ export PATH
 # Last on purpose: mise's shims must front everything, including what
 # .local_envrc prepends. The prompt hook of `mise activate bash` does not run
 # outside a terminal, while a shim resolves the per-project version at call
-# time and falls through to the PATH binary (`n`'s node, for example) when no
+# time and falls through to the PATH binary (corepack's pnpm, for example) when no
 # mise config applies. Idempotent: prints nothing when the shims already lead.
 if command -v mise > /dev/null 2>&1; then
   eval "$(mise activate bash --shims)"
