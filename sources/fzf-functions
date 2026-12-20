@@ -96,25 +96,3 @@ if command -v ssh > /dev/null 2>&1; then
   }
   [ -n "${BASH}" ] && complete -F _fzf_complete_ssh_notrigger -o default -o bashdefault ssh
 fi
-
-if command -v pgcli > /dev/null 2>&1; then
-  function _fzf_complete_pgcli() {
-    FZF_COMPLETION_TRIGGER='' _fzf_complete '--ansi' '-1' "${@}" < <(
-      var_color
-
-      while IFS=':' read -r host port db user _
-      do
-        if ! [[ "${host}" =~ ^\s*# ]]; then
-          echo -e "host: ${BLUE}${host}${RESET} port: ${YELLOW}${port}${RESET} db: ${RED}${db}${RESET} user: ${GREEN}${user}${RESET}"
-        fi
-      done < "${PGPASSFILE-${HOME}/.pgpass}"
-    )
-  }
-
-  function _fzf_complete_pgcli_post() {
-    sed -E 's|host: ([^:]*) port: ([^:]*) db: ([^:]*) user: ([^:]*)|\1 \2 \3 \4|g' | \
-    awk '{if ($1 != "*") { print "-h " $1; } if ($2 != "*") { print "-p " $2; } if ($3 != "*") { print "-U " $3; } if ($4 != "*") { print $4; }}'
-  }
-
-  [ -n "${BASH}" ] && complete -F _fzf_complete_pgcli -o default -o bashdefault pgcli
-fi
