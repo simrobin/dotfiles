@@ -46,7 +46,7 @@ The repo has three main directories:
 
 # Limit to a single install script
 ./init -l node install
-./init -l golang install
+./init -l tmux install
 
 # Skip a tool via env var (uppercase filename)
 DOTFILES_NO_NODE="true" ./init

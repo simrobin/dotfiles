@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-
-if ! command -v go > /dev/null 2>&1; then
-  return
-fi
-
-alias pprof_memory="go tool pprof http://localhost:1080/debug/pprof/profile/heap"
