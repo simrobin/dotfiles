@@ -13,6 +13,9 @@
 [gpg "ssh"]
 	allowedSignersFile = ~/.ssh/allowed_signers
 
+[includeIf "hasconfig:remote.*.url:ssh://git@*.yousign.*:*/**"]
+	path = ~/.gitconfig_work
+
 [core]
 	editor = zed --wait
 	autocrlf = input
@@ -76,3 +79,5 @@
 	st = status -sb
 	sweep = ! git prune && git remote prune origin && git branch --list --format '%(if:equals=[gone])%(upstream:track)%(then)%(refname:short)%(end)' | grep --extended-regexp --invert-match '^$' | xargs git branch --delete --force && git gc
 	tidy = ! git rebase --interactive "origin/$(git default-branch)"
+[url "ssh://git@gitlab.yousign.fr:10022/"]
+	insteadOf = git@gitlab.yousign.fr:

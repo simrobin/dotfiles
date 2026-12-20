@@ -51,6 +51,29 @@ brew "rtk"
 brew "agent-browser"
 brew "typescript-language-server"
 
+# Work
+brew "glab"
+brew "awscli"
+brew "pup"
+brew "argocd"
+brew "docker-credential-helper"
+brew "docker-credential-helper-ecr"
+
+# kalos-app host dependencies (make install-mac): its node-canvas build links
+# them, and its mkcert setup needs certutil (nss)
+brew "nss"
+brew "pkgconf"
+brew "cairo"
+brew "pango"
+brew "libpng"
+brew "jpeg"
+brew "giflib"
+brew "librsvg"
+brew "pixman"
+brew "resvg"
+
+tap "chainguard-dev/tap"
+
 if OS.mac?
   brew "mole"
 
@@ -59,12 +82,14 @@ if OS.mac?
   cask "ghostty"
   cask "zed"
   cask "zen"
-  cask "google-chrome"
-  cask "slack"
   cask "notion"
   cask "figma"
   cask "iina"
   cask "handy"
-  cask "appcleaner"
   cask "unnaturalscrollwheels"
+
+  # Work. google-chrome, slack and appcleaner are deployed by JAMF
+  cask "ngrok"
+  cask "postman"
+  cask "chainguard-dev/tap/chainctl"
 end
