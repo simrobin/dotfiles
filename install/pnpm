@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+set -o nounset -o pipefail -o errexit
+
+# pnpm 11+ ignores ~/.npmrc settings: the 7-day release window of the projects
+# aligned on mise goes to its global config, for the projects that do not set
+# it (corepack's pnpm). A project's pnpm-workspace.yaml still overrides it.
+install() {
+  if ! command -v pnpm >/dev/null 2>&1; then
+    return
+  fi
+
+  COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm config set --global minimumReleaseAge 10080
+}

@@ -33,7 +33,7 @@ mise upgrade --bump --global    # move the global tools to their newest eligible
 mise lock --global              # refresh config/mise/mise.lock, then commit both files
 ```
 
-pnpm and yarn come from `corepack` (Brewfile) in the projects that do not pin them with mise.
+pnpm and yarn come from `corepack` (Brewfile) in the projects that do not pin them with mise. There, npm (`~/.npmrc`) and pnpm (its global config, set by `install/pnpm`) keep the same 7-day release window.
 
 ## tmux session
 
