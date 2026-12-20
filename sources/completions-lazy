@@ -17,14 +17,6 @@ if command -v orbctl >/dev/null 2>&1 && [[ -f "${_COMPLETIONS_DIR}/orbctl-comple
   _lazy_load_completion orbctl "${_COMPLETIONS_DIR}/orbctl-completion"
 fi
 
-if command -v kubectl >/dev/null 2>&1 && [[ -f "${_COMPLETIONS_DIR}/kubectl-completion" ]]; then
-  _lazy_load_completion kubectl "${_COMPLETIONS_DIR}/kubectl-completion"
-fi
-
-if command -v helm >/dev/null 2>&1 && [[ -f "${_COMPLETIONS_DIR}/helm-completion" ]]; then
-  _lazy_load_completion helm "${_COMPLETIONS_DIR}/helm-completion"
-fi
-
 if command -v task >/dev/null 2>&1 && [[ -f "${_COMPLETIONS_DIR}/task-completion" ]]; then
   _lazy_load_completion task "${_COMPLETIONS_DIR}/task-completion"
 fi

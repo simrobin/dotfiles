@@ -76,7 +76,7 @@ Anything destructive beyond that goes behind an opt-in guard, off by default:
 ```bash
 clean() {
   if [[ ${DOTFILES_PURGE:-} == "true" ]]; then
-    rm -rf "${HOME}/.kube"
+    orbctl reset -y
   fi
 }
 ```

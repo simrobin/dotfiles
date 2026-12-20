@@ -98,10 +98,6 @@ __git_ps1() {
 
 PS1+="${YELLOW}\$(__git_ps1)${RESET}"
 
-if [[ "$(type -t __kube_ps1)" == "function" ]]; then
-  PS1+="${BLUE}\$(__kube_ps1)${RESET}"
-fi
-
 __previous_status_ps1() {
   if [[ ${?} -eq 0 ]]; then
     printf -- "%b✔%b" "${GREEN}" "${RESET}"
