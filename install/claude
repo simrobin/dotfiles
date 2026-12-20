@@ -100,8 +100,6 @@ install() {
   install_claude_code
   mkdir -p "${HOME}/.claude"
 
-  packages_install rtk
-
   local OS
   OS="$(normalized_os)"
   local ARCH

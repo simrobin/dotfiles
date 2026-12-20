@@ -4,27 +4,13 @@ set -o nounset -o pipefail -o errexit
 
 clean() {
   rm -rf "${HOME}/.fzf.bash"
-  rm -rf "${HOME}/opt/fzf"
 }
 
 install() {
-  if ! command -v git >/dev/null 2>&1; then
-    printf "git is required\n"
-    exit
+  if ! command -v brew >/dev/null 2>&1 || [[ ! -x "$(brew --prefix)/opt/fzf/install" ]]; then
+    var_warning "fzf not found (see Brewfile), skipping its key bindings"
+    return
   fi
 
-  if command -v brew >/dev/null 2>&1; then
-    packages_install fzf
-    "$(brew --prefix)/opt/fzf/install" --key-bindings --completion --no-zsh --no-fish --no-update-rc
-  else
-    local FZF_INSTALL_DIR="${HOME}/opt/fzf"
-
-    if [[ ! -d ${FZF_INSTALL_DIR} ]]; then
-      git clone --depth 1 https://github.com/junegunn/fzf.git "${FZF_INSTALL_DIR}"
-    else
-      (cd "${FZF_INSTALL_DIR}" && git pull)
-    fi
-
-    "${FZF_INSTALL_DIR}/install" --key-bindings --completion --no-zsh --no-fish --no-update-rc
-  fi
+  "$(brew --prefix)/opt/fzf/install" --key-bindings --completion --no-zsh --no-fish --no-update-rc
 }

@@ -131,8 +131,8 @@ main() {
   if [[ ${#ACTIONS[@]} -ne 0 ]]; then
     browse_install "${ACTIONS[@]}"
 
-    if [[ ! -n ${FILE_LIMIT} ]]; then
-      packages_clean
+    if [[ -z ${FILE_LIMIT} ]] && command -v brew >/dev/null 2>&1; then
+      brew cleanup -s
     fi
   fi
 

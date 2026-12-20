@@ -33,8 +33,6 @@ install() {
   local SCRIPT_DIR
   SCRIPT_DIR="$(script_dir)"
 
-  packages_install_desktop "orbstack"
-
   # OrbStack only links its plugins on first app launch, so compose and
   # buildx are missing between clean and that launch: link them here.
   mkdir -p "${HOME}/.docker/cli-plugins"

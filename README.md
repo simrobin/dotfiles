@@ -14,17 +14,14 @@ popd
 
 ### Configuration
 
-You can set following environment variables for customizing installation behavior:
+`DOTFILES_NO_<NAME>="true"` skips the `install/<name>` script (uppercase filename), for example `DOTFILES_NO_ALACRITTY="true"`. Packages come from the `Brewfile` and are not skipped this way.
 
-- `DOTFILES_NO_NODE="true"` doesn't perform install of `install/node` file (replace `NODE` by any uppercase filename in `install/` dir)
+## Packages
+
+`install/_packages` installs the `Brewfile` with `brew bundle`, on macOS and on Linux (Bazzite ships Homebrew for command-line tools). A package installed by hand shows up in:
 
 ```bash
-# Server configuration example
-
-export DOTFILES_NO_GPG="true"
-export DOTFILES_NO_NODE="true"
-export DOTFILES_NO_PASS="true"
-export DOTFILES_NO_PYTHON="true"
+brew bundle cleanup --file Brewfile
 ```
 
 ## tmux session

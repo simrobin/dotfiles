@@ -36,7 +36,5 @@ install() {
       SCRIPT_DIR="$(script_dir)"
       cp "${RESOURCES}/completions/alacritty.bash" "${SCRIPT_DIR}/../sources/completions/alacritty-completion"
     fi
-  else
-    packages_install_desktop alacritty
   fi
 }

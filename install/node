@@ -23,25 +23,6 @@ install() {
   local SCRIPT_DIR
   SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-  if command -v brew >/dev/null 2>&1; then
-    packages_install n
-  else
-    if ! command -v git >/dev/null 2>&1; then
-      printf "git is required \n"
-      exit
-    fi
-
-    if ! command -v make >/dev/null 2>&1; then
-      printf "make is required \n"
-      exit
-    fi
-
-    rm -rf "${HOME:?}/n-install"
-    git clone --depth 1 "https://github.com/tj/n.git" "${HOME}/n-install"
-    (cd "${HOME}/n-install" && PREFIX="${HOME}/opt" make install)
-    rm -rf "${HOME:?}/n-install"
-  fi
-
   mkdir -p "${HOME:?}/opt/node"
   source "${SCRIPT_DIR}/../sources/env/_01_homebrew"
   source "${SCRIPT_DIR}/../sources/env/node"

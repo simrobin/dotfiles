@@ -24,12 +24,13 @@ git commit --amend          # fold a new work-specific change into it
 
 ## Architecture
 
-The repo has three main directories:
+The repo is organized as follows:
 
 - **`symlinks/`** — Config files (`.bashrc`, `.gitconfig`, etc.) that get symlinked into `$HOME`
 - **`sources/env/`** — Environment scripts (PATH, exports) sourced by `.bashrc` in **every** shell, before the interactive guard, so non-interactive login shells (scp, rsync, stdio MCP servers) get them too. They must stay silent: no output on stdout or stderr, no prompt hook, no alias.
 - **`sources/`** — Interactive scripts sourced by `.bashrc` after the guard, ordered by numeric prefix (`_01_var` first) then alphabetically. These provide functions, aliases, completions, prompt hooks and the PS1 prompt.
 - **`install/`** — Modular install scripts, each defining `install()`, `clean()`, and/or `credentials()` functions. Prefixed scripts (`_clean`, `_hosts`, `_macos`, `_packages`) handle cross-cutting concerns.
+- **`Brewfile`**: every Homebrew package, installed by `install/_packages` with `brew bundle` on macOS and Linux.
 
 
 ## Setup & Commands
@@ -46,7 +47,7 @@ The repo has three main directories:
 
 # Limit to a single install script
 ./init -l node install
-./init -l tmux install
+./init -l docker install
 
 # Skip a tool via env var (uppercase filename)
 DOTFILES_NO_NODE="true" ./init
@@ -65,7 +66,7 @@ task lint
 - **`.bashrc` tiers**: environment (`sources/env/`, `~/.local_envrc`, PATH dedup, `mise activate bash --shims`), then the `PS1` guard, then interactive (`sources/`, `~/.localrc`, `mise activate bash`). A new `export` or PATH entry goes to `sources/env/`; anything that prints, prompts or completes goes to `sources/`.
 - **Symlink strategy**: files in `symlinks/` are symlinked to `$HOME` as-is. Old symlinks are removed before re-creating.
 - **Shell style**: `set -o nounset -o pipefail -o errexit` in scripts. Helper functions from `sources/_01_var` (`var_read`, `var_color`, `var_log`, `var_info`, `var_warning`, `var_success`, `var_error`) are available in install scripts.
-- **Package management**: `sources/_04_packages` abstracts `brew`/`apt` behind `packages_install`, `packages_clean`, etc.
+- **Packages**: a new CLI or app goes to the `Brewfile`. An install script only keeps what brew cannot do: config files, completions, links.
 
 ## Clean vs purge
 

@@ -18,12 +18,8 @@ install() {
   local SCRIPT_DIR
   SCRIPT_DIR="$(script_dir)"
 
-  if command -v brew >/dev/null 2>&1; then
-    packages_install go-task
-
-    if command -v task >/dev/null 2>&1; then
-      mkdir -p "${SCRIPT_DIR}/../sources/completions"
-      task --completion=bash >"${SCRIPT_DIR}/../sources/completions/task-completion"
-    fi
+  if command -v task >/dev/null 2>&1; then
+    mkdir -p "${SCRIPT_DIR}/../sources/completions"
+    task --completion=bash >"${SCRIPT_DIR}/../sources/completions/task-completion"
   fi
 }
