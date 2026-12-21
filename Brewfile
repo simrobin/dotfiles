@@ -56,6 +56,7 @@ if OS.mac?
 
   cask "orbstack"
   cask "raycast"
+  cask "ghostty"
   cask "zed"
   cask "zen"
   cask "google-chrome"

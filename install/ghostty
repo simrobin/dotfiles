@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+set -o nounset -o pipefail -o errexit
+
+script_dir() {
+  local FILE_SOURCE="${BASH_SOURCE[0]}"
+
+  if [[ -L ${FILE_SOURCE} ]]; then
+    dirname "$(readlink "${FILE_SOURCE}")"
+  else
+    (
+      cd "$(dirname "${FILE_SOURCE}")" && pwd
+    )
+  fi
+}
+
+install() {
+  local GHOSTTY_DOTFILES_DIR GHOSTTY_CONFIG_DIR="${HOME}/.config/ghostty"
+  GHOSTTY_DOTFILES_DIR="$(cd "$(script_dir)/../config/ghostty" && pwd)"
+
+  if [[ -e ${GHOSTTY_CONFIG_DIR} ]] && [[ ! -L ${GHOSTTY_CONFIG_DIR} ]]; then
+    var_warning "${GHOSTTY_CONFIG_DIR} is a real directory, not replacing it with a link to ${GHOSTTY_DOTFILES_DIR}"
+    return
+  fi
+
+  mkdir -p "${HOME}/.config"
+  ln -sfn "${GHOSTTY_DOTFILES_DIR}" "${GHOSTTY_CONFIG_DIR}"
+}

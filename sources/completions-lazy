@@ -21,8 +21,4 @@ if command -v task >/dev/null 2>&1 && [[ -f "${_COMPLETIONS_DIR}/task-completion
   _lazy_load_completion task "${_COMPLETIONS_DIR}/task-completion"
 fi
 
-if command -v alacritty >/dev/null 2>&1 && [[ -f "${_COMPLETIONS_DIR}/alacritty-completion" ]]; then
-  _lazy_load_completion alacritty "${_COMPLETIONS_DIR}/alacritty-completion"
-fi
-
 unset _COMPLETIONS_DIR

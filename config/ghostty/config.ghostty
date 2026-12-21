@@ -1,0 +1,59 @@
+# Ghostty, set up like the former Alacritty. install/ghostty links
+# ~/.config/ghostty to this directory. Every option, with its documentation:
+#   ghostty +show-config --default --docs
+
+# Colors carried over from Alacritty: no bundled theme matches them (the
+# closest, Cobalt2, has another background and other reds and blues).
+background = #173347
+foreground = #ffffff
+cursor-color = #f0cb09
+cursor-text = #122637
+palette = 0=#000000
+palette = 1=#ff2600
+palette = 2=#3cdf2b
+palette = 3=#ffe600
+palette = 4=#1477da
+palette = 5=#ff2b6f
+palette = 6=#00c5c7
+palette = 7=#c7c7c7
+palette = 8=#676767
+palette = 9=#f8291c
+palette = 10=#43d326
+palette = 11=#f1cf00
+palette = 12=#6871ff
+palette = 13=#ff76ff
+palette = 14=#79e7fa
+palette = 15=#fffefe
+# Each selected cell shows inverted, as in Alacritty
+selection-foreground = cell-background
+selection-background = cell-foreground
+
+# Alacritty's default font on macOS, and its steady cursor
+font-family = Menlo
+font-size = 14
+cursor-style-blink = false
+
+copy-on-select = clipboard
+
+# Borderless and maximized, padding balanced around the grid
+window-decoration = none
+maximize = true
+window-padding-x = 2
+window-padding-y = 2
+window-padding-balance = true
+
+# tmux keeps the sessions: a single fresh window, closed without confirmation,
+# and the app quits with it, as Alacritty did
+window-save-state = never
+confirm-close-surface = false
+quit-after-last-window-closed = true
+
+# The shells run inside tmux, where Ghostty's prompt and directory tracking
+# would not reach them
+shell-integration = none
+
+# Shift+Enter inserts a newline (Claude Code). Option stays a compose key for
+# the French layout (| [ { ~): only these two send Alt (Esc + letter).
+keybind = shift+enter=text:\n
+keybind = alt+p=esc:p
+keybind = alt+t=esc:t

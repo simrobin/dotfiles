@@ -51,7 +51,7 @@ The repo is organized as follows:
 ./init -l docker install
 
 # Skip a tool via env var (uppercase filename)
-DOTFILES_NO_ALACRITTY="true" ./init
+DOTFILES_NO_GHOSTTY="true" ./init
 ```
 
 ```bash

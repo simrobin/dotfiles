@@ -14,7 +14,7 @@ popd
 
 ### Configuration
 
-`DOTFILES_NO_<NAME>="true"` skips the `install/<name>` script (uppercase filename), for example `DOTFILES_NO_ALACRITTY="true"`. Packages come from the `Brewfile` and are not skipped this way.
+`DOTFILES_NO_<NAME>="true"` skips the `install/<name>` script (uppercase filename), for example `DOTFILES_NO_GHOSTTY="true"`. Packages come from the `Brewfile` and are not skipped this way.
 
 ## Packages
 
@@ -37,7 +37,7 @@ pnpm and yarn come from `corepack` (Brewfile) in the projects that do not pin th
 
 ## tmux session
 
-The first `alacritty` shell attaches to the running `tmux` session, or creates
+The first Ghostty shell attaches to the running `tmux` session, or creates
 it from `~/.tmux-session`. Copy `.tmux-session.example` and adjust it, the file
 stays out of the repo:
 
