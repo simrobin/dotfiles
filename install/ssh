@@ -31,6 +31,12 @@ Host github.com gitlab.com
 # which puts classical P-256 ahead of the post-quantum key exchanges.
 Host *
   KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
+
+  # Keys enter the agent at their first use, with their passphrase read from
+  # the Keychain. UseKeychain only exists in Apple's OpenSSH.
+  IgnoreUnknown UseKeychain
+  UseKeychain yes
+  AddKeysToAgent yes
 END_OF_SSH_CONFIG
   chmod 600 "${SSH_DOTFILES_CONFIG}"
 

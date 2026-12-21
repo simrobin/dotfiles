@@ -64,7 +64,9 @@ echo "simon@simrobin.fr namespaces=\"git\" $(cat ~/.ssh/id_ed25519_perso.pub)" >
 
 Then declare it on each forge, both as an authentication key and as a signing key.
 
-`install/ssh` writes the shared settings to `~/.ssh/config.d/dotfiles` and includes it from the top of `~/.ssh/config`, which stays hand-written for machine-specific hosts. Since OpenSSH keeps the first value it reads, the shared settings win over the local file. They pin the personal key to GitHub and gitlab.com, and put the post-quantum key exchanges back ahead of the classical P-256 that macOS favors in `/etc/ssh/crypto.conf`.
+`install/ssh` writes the shared settings to `~/.ssh/config.d/dotfiles` and includes it from the top of `~/.ssh/config`, which stays hand-written for machine-specific hosts. Since OpenSSH keeps the first value it reads, the shared settings win over the local file. They pin the personal key to GitHub and gitlab.com, put the post-quantum key exchanges back ahead of the classical P-256 that macOS favors in `/etc/ssh/crypto.conf`, and add a key to the agent at its first use, with its passphrase read from the Keychain.
+
+The agent is the one macOS starts through launchd for the whole session, apps included. Commit signing reads the key from it, possibly before any connection added it: `sources/_06_ssh` loads the keys whose passphrase is in the Keychain when the first shell opens.
 
 ```bash
 ./init -l ssh install
